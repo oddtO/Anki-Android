@@ -115,7 +115,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.ichi2.anki"
+        applicationId = "com.ichi2.ankilocal"
         buildConfigField("String", "ACRA_URL", "\"https://ankidroid.org/acra/report\"")
         buildConfigField("String", "BACKEND_VERSION", "\"${libs.versions.ankiBackend.get()}\"")
         buildConfigField("Boolean", "ENABLE_LEAK_CANARY", "false")
@@ -123,7 +123,8 @@ android {
         buildConfigField("long", "BUILD_TIME", buildTimeMillis.get())
         // whether UI elements linking to external donation pages are shown ('play' hides them)
         buildConfigField("Boolean", "SHOW_DONATE_LINKS", "true")
-        resValue("string", "app_name", "AnkiDroid")
+        buildConfigField("int", "HTTP_PORT", project.findProperty("httpPort")?.toString() ?: "8765")
+        resValue("string", "app_name", "AnkiDroid Local")
 
         // The version number is of the form:
         // <major>.<minor>.<maintenance>[dev|alpha<build>|beta<build>|]
@@ -753,6 +754,7 @@ dependencies {
     implementation(project(":compat"))
     implementation(project(":feature:browse"))
     implementation(project(":libanki"))
+    implementation("org.nanohttpd:nanohttpd:2.3.1")
     implementation(project(":note-editor"))
     implementation(project(":vbpd"))
     "baselineProfile"(project(":baselineprofile"))

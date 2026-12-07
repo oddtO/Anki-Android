@@ -1193,7 +1193,6 @@ class Collection(
         config.set(BrowserConfig.ACTIVE_NOTE_COLUMNS_KEY, columns)
         backend.setActiveBrowserColumns(columns)
     }
-
     /*
      * Stats
      * ***********************************************************

@@ -184,6 +184,7 @@ import com.ichi2.anki.reviewreminders.ReviewReminderScope
 import com.ichi2.anki.reviewreminders.ReviewRemindersDatabase
 import com.ichi2.anki.reviewreminders.ScheduleRemindersFragment
 import com.ichi2.anki.servicelayer.ScopedStorageService
+import com.ichi2.anki.services.AnkiHttpService
 import com.ichi2.anki.settings.Prefs
 import com.ichi2.anki.settings.enums.DayTheme
 import com.ichi2.anki.settings.uiConfigPrefs
@@ -708,6 +709,7 @@ open class DeckPicker :
 
         observeProgress(viewModel) { progress -> progressMessage(progress) }
         setupFlows()
+        AnkiHttpService.startService(this)
     }
 
     override fun setupBackPressedCallbacks() {
